@@ -1,26 +1,27 @@
 # Kim Cheolhui
 
-**AI / Data Science · Computer Vision · Reproducible ML**
+**AI Engineer · LLM Systems · Computer Vision**
 
 ### [Portfolio Website](https://kimcheolhui.vercel.app)
 
-I build ML projects around one question:
+I build LLM services and ML projects around one question:
 
 > Can this result be trusted, reproduced, and explained?
 
-Software Convergence student at Hankyong National University, focused on AI,
-Data Science, and Computer Vision.
+Software Convergence student at Hankyong National University and undergraduate
+researcher at XG Lab. In LLM services I design which decisions belong to the model
+and which belong to code; in ML research I run controlled, reproducible experiments.
 
 ---
 
 ## Focus
 
-| Data | Modeling | Evaluation | Engineering |
+| LLM Systems | Data | Modeling | Evaluation |
 |---|---|---|---|
-| Leakage | PyTorch | Macro F1 | Config-driven runs |
-| Duplication | CMT / ConvNeXt | Balanced Accuracy | CLI pipelines |
-| Label quality | YOLOv8 segmentation | Holdout design | Tests / CI |
-| Class imbalance | FashionSigLIP retrieval | Run variance | Reproducibility docs |
+| Agent harness | Leakage | PyTorch | Preregistered criteria |
+| Context engineering / MCP | Duplication | CMT / ConvNeXt | Holdout design |
+| Structured outputs | Label quality | YOLOv8 segmentation | Macro F1 / Balanced Accuracy |
+| Response guards, call and cost limits | Class imbalance | FashionSigLIP retrieval | Run variance |
 
 ```text
 Define -> Collect -> Audit -> Model -> Evaluate -> Validate -> Redesign
@@ -28,7 +29,58 @@ Define -> Collect -> Audit -> Model -> Evaluate -> Validate -> Redesign
 
 ---
 
-## Featured Projects
+## LLM Projects
+
+I set the direction and design criteria and reviewed the results; the code was
+written together with AI coding agents.
+
+### [AX coaching platform](https://kimcheolhui.vercel.app/projects/ax-platform-5)
+
+**Question-driven planning assistant, built with a design-major teammate for a class** · private repo · [demo](https://ax-platform-5.vercel.app) (mock AI responses)
+
+| Topic | Summary |
+|---|---|
+| Problem | People who cannot write a good prompt stall at an empty input box |
+| Harness | Code picks the next question, decides when to stop, and validates; the model reads and writes |
+| Real API runs | 20 / 20 runs passed the result schema (5 tasks x 2 scenarios x Claude and GPT, once each) |
+| Feedback | Class usability feedback led to a new task flow, plain-language help, and image generation |
+| Boundary | Schema pass is not a quality score; no retest after the changes |
+
+---
+
+### [token-context-optimizer](https://github.com/kimcheolhui9846/token-context-optimizer)
+
+**MCP tools that keep the original context outside the prompt and retrieve it with sources** · ongoing
+
+| Topic | Summary |
+|---|---|
+| Problem | Compacting a long agent conversation can also remove the evidence for an answer |
+| Method | Preregistered comparison of full context, compaction, and source excerpts |
+| GPT-4o | Late recall `13.9% -> 81.9%` when excerpts were added to compaction |
+| Haiku 4.5 | No clear difference; the hypothesis was not supported |
+| Boundary | Fixed condition order; both models stayed below full context (`93.1%`) |
+
+---
+
+### [SENTINEL119](https://github.com/kimcheolhui9846/SENTINEL119)
+
+**Hackathon team prototype that assists 119 emergency dispatchers**
+
+| Topic | Summary |
+|---|---|
+| My part | Response guard, first operator console, automated drills |
+| Guard | Rejects late or malformed model replies before a decision is committed |
+| Check | Unit tests cover all 24 urgency evidence / choice combinations |
+| Boundary | Simulation only; the effect on real misjudgments was not measured |
+
+---
+
+**Also:** [study-page](https://github.com/kimcheolhui9846/study-page) (adaptive learning app with code-enforced LLM cost limits) ·
+[eco-si-news-analyze](https://github.com/kimcheolhui9846/eco-si-news-analyze) (research reports limited to collected sources)
+
+---
+
+## Vision Projects
 
 ### [fruit-freshness-classification](https://github.com/kimcheolhui9846/fruit-freshness-classification)
 
@@ -83,6 +135,17 @@ handling separately.
 **Languages**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+
+**LLM / Web**
+
+![MCP](https://img.shields.io/badge/MCP-4B5563?style=flat-square)
+![Structured Outputs](https://img.shields.io/badge/Structured%20Outputs-4B5563?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
 **AI / ML**
 
@@ -112,6 +175,6 @@ handling separately.
 
 ## Current Direction
 
-Building AI / Data Science projects where the output is not just a model score,
-but a documented chain of evidence: data quality, evaluation validity,
-experiment control, and reproducibility.
+Building LLM agents whose limits are set and checked by code, and measuring them
+the way I measure vision models: fixed criteria, controlled comparisons, and
+documented limitations.
